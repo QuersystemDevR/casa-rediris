@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IRISMail - Login Preview</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <img src="../logo.png" alt="RedIRIS" />
+            <span>RedIRIS</span>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="pa4 shadow-4 bg-blank gray cust-section card">
+
+            <h2 class="f3 dark-blue2 tc fw7 ma0">Autenticación IRISMail</h2>
+
+            <form name="login" class="pt2" id="loginForm">
+
+                <div class="field-row w-100 mt4">
+                    <div class="field-side" aria-hidden="true">👤</div>
+                    <div class="relative field-main pb2">
+                        <input id="username" name="username" type="text" class="focused-text w-100 pb1 dark-gray"
+                            placeholder=" " required>
+                        <label class="focused-label-big" for="username">Correo</label>
+                    </div>
+                </div>
+
+                <div class="field-row w-100 mt4">
+                    <div class="field-side" aria-hidden="true">🔒</div>
+                    <div class="relative field-main pb1">
+                        <input id="password" name="password" type="password" class="focused-text w-100 pb1 dark-gray"
+                            style="padding-right: 3.2rem;" placeholder=" " required>
+                        <label class="focused-label-big" for="password">Contraseña</label>
+
+                        <button type="button" id="togglePwd" class="field-toggle" aria-label="Mostrar contraseña"
+                            style="display:none;">👀</button>
+                    </div>
+                </div>
+
+
+                <div class="mt5 flex justify-center">
+                    <input type="submit" value="Iniciar sesión"
+                        class="f7-cust bw0 br1 ph4 pv2 bg-bsgreen-success white hover-bsgreen-success hover-white btn cust-primary-button">
+                </div>
+            </form>
+            <br>
+               <p class="tc mt2 mb0 i gray">
+                    Acceso protegido mediante autenticación de doble factor
+                </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="cust-footer-msg-rule">
+            <p class="ma0">Estás accediendo al portal de autenticación del servicio IRISmail que RedIRIS ofrece a su
+                organización. Esta actualización forma parte de la mejora de seguridad 2026. <a
+                    href="https://www.rediris.es/irismail/auten.html" class="link blue">Aquí</a> encontraras información
+                para comprobar la autenticidad de este acceso.</p>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

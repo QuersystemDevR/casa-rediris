@@ -1,0 +1,214 @@
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial;
+  color: #0f2a3a;
+  background:
+    radial-gradient(1200px 600px at 20% 10%, rgba(41,143,155,.14), transparent 60%),
+    radial-gradient(900px 500px at 80% 30%, rgba(0,140,90,.10), transparent 60%),
+    linear-gradient(180deg, #f9fafb, #f3f5f7);
+}
+
+/* ===== Header/Footer mock ===== */
+.topbar{
+  height: 68px;
+  background: #fff;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  box-shadow: 0 3px 10px rgba(0,0,0,.06);
+  display:flex;
+  align-items:center;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 0 18px;
+}
+.brand img{ height: 28px; }
+.brand span{ color:#6b7280; font-weight: 600; }
+
+.page{
+  min-height: calc(100vh - 68px - 64px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 32px 16px;
+}
+.footer{
+  height: 64px;
+  display:flex;
+  align-items:center;
+  padding: 0 18px;
+  background:#fff;
+  border-top: 1px solid rgba(0,0,0,.08);
+  color: #334155;
+  font-size: 14px;
+}
+
+/* ===== Card ===== */
+.card{
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 12px 30px rgba(0,0,0,.10);
+}
+
+/* ===== "Tachyons" mínimo (solo lo usado) ===== */
+.pa4{ padding: 2rem; }
+.shadow-4{}
+.bg-blank{ background:#fff; }
+.gray{ color: #6b7280; }
+.dark-gray{ color:#374151; }
+.dark-blue2{ color: #1f4d6b; }
+.dark-red{ color:#b91c1c; }
+.tc{ text-align:center; }
+.f3{ font-size: 2rem; }
+.f6{ font-size: .875rem; }
+.f7-cust{ font-size: .875rem; }
+.fw7{ font-weight: 700; }
+.ma0{ margin: 0; }
+.mt2{ margin-top: .5rem; }
+.mb0{ margin-bottom: 0; }
+.mt4{ margin-top: 1rem; }
+.mt5{ margin-top: 2rem; }
+.pv2{ padding-top:.5rem; padding-bottom:.5rem; }
+.ph0{ padding-left:0; padding-right:0; }
+.pb1{ padding-bottom: .25rem; }
+.pb2{ padding-bottom: .5rem; }
+.w-100{ width: 100%; }
+.relative{ position: relative; }
+.flex{ display:flex; }
+.justify-center{ justify-content:center; }
+.br1{ border-radius: .25rem; }
+.bw0{ border-width: 0; }
+.ph4{ padding-left: 2rem; padding-right: 2rem; }
+.pv2{ padding-top:.5rem; padding-bottom:.5rem; }
+.white{ color:#fff; }
+.btn{ cursor:pointer; }
+.bg-bsgreen-success{ background: #008c96; }
+.hover-bsgreen-success:hover{ filter: brightness(.95); }
+.hover-white:hover{ color:#fff; }
+
+/* ===== Floating label mock =====
+   IMPORTANTE: esto es una simulación. Tu theme real puede diferir,
+   pero así podrás previsualizar y ajustar. */
+.field { margin-top: 18px; }
+.focused-text{
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid rgba(0,0,0,.28);
+  outline: none;
+  font-size: 16px;
+  padding-top: 18px;     /* para dejar espacio al label */
+  padding-bottom: 6px;
+  background: transparent;
+}
+.focused-text:focus{
+  border-bottom-color: rgba(0,140,150,.8);
+}
+.focused-label-big{
+  position: absolute;
+  left: 0;
+  top: 18px;
+  font-size: 16px;
+  color: rgba(15,42,58,.60);
+  transition: all .12s ease;
+  pointer-events: none;
+}
+/* flota cuando hay focus o cuando el input tiene valor */
+.focused-text:focus + .focused-label-big,
+.focused-text:not(:placeholder-shown) + .focused-label-big{
+  top: 0px;
+  font-size: 12px;
+  color: rgba(15,42,58,.72);
+}
+
+/* Truco: para que :placeholder-shown funcione aunque no uses placeholder,
+   ponemos placeholder=" " desde JS (o puedes añadirlo en HTML) */
+.focused-text::placeholder{ color: transparent; }
+
+/* ===== Iconos y toggle ===== */
+.field-icon{
+  position: absolute;
+  left: .5rem;
+  top: 50%;
+  transform: translateY(-35%);
+  opacity: .65;
+  pointer-events: none;
+  line-height: 1;
+}
+.field-toggle{
+  position: absolute;
+  right: .5rem;
+  top: 50%;
+  transform: translateY(-35%);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: .25rem .35rem;
+  line-height: 1;
+  opacity: .85;
+}
+.field-toggle:hover{ opacity: 1; }
+
+.field-row{
+  display: flex;
+  width: 100%;              /* 🔥 importante */
+  gap: 12px;
+}
+
+.field-main{
+  flex: 1 1 auto;           /* 🔥 ocupa todo el espacio restante */
+  min-width: 0;             /* evita que flex recorte raro */
+}
+
+.field-main .focused-text{
+  width: 100% !important;   /* fuerza al 100% */
+  max-width: none !important;
+}
+
+
+.field-side{
+  width: 26px;             /* más estrecho */
+  display: flex;
+  align-items: flex-end;   /* abajo */
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  opacity: .75;
+
+  /* 🔧 ajusta fino para que caiga justo en la línea */
+  padding-bottom: 6px;     /* baja el emoji hasta la línea */
+}
+
+/* 10% padding interno del formulario */
+.cust-section form{
+  padding-left: 10%;
+  padding-right: 10%;
+  box-sizing: border-box;
+}
+
+/* separación entre elementos */
+.field-row{
+  margin-top: 30px;
+}
+.field-row:first-of-type{
+  margin-top: 20px;
+}
+
+/* separación antes del botón */
+.cust-section .mt5{
+  margin-top: 30px !important;
+}
+
+/* opcional: en móvil reduce un poco el padding */
+@media (max-width: 520px){
+  .cust-section form{
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+}
